@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shraddha Kutwal | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --p1: #6d28d9;
+      --p2: #8b5cf6;
+      --p3: #c4b5fd;
+      --bg: #faf7ff;
+      --dark: #2e1065;
+      --text: #1f1f1f;
+      --card: #ffffff;
+    }
+
+    body.dark {
+      --bg: #0b0618;
+      --text: #f1f1f6;
+      --card: #1a1433;
+      --p1: #a78bfa;
+      --p2: #c4b5fd;
+      --p3: #ddd6fe;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+
+    .cursor { width: 22px; height: 22px; border: 2px solid var(--p2); border-radius: 50%; position: fixed; pointer-events: none; transform: translate(-50%, -50%); transition: transform 0.08s ease-out, background 0.2s; z-index: 2000; }
+
+    header { min-height: 100vh; background: linear-gradient(135deg, var(--p1), var(--p2)); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px; position: relative; overflow: hidden; }
+    header::after { content: ""; position: absolute; width: 420px; height: 420px; background: var(--p3); filter: blur(140px); opacity: 0.6; top: -120px; right: -120px; }
+    header h1 { font-size: 3rem; animation: fadeDown 1s ease; display: inline-block; position: relative; }
+    header h1 span { display: inline-block; transition: transform 0.3s ease, color 0.3s ease; }
+    header h1 span:hover { transform: translateY(-10px) rotate(-5deg); color: #fff200; }
+    header p { margin-top: 14px; font-size: 1.2rem; opacity: 0.9; animation: fadeUp 1.2s ease; }
+    @keyframes fadeDown { from {opacity:0; transform:translateY(-30px);} to {opacity:1;} }
+    @keyframes fadeUp { from {opacity:0; transform:translateY(30px);} to {opacity:1;} }
+
+    nav { align-items: center; position: fixed; top: 0; width: 100%; display: flex; justify-content: center; gap: 28px; padding: 16px; background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); z-index: 1000; transition: box-shadow 0.3s, background 0.3s; }
+    body.dark nav { background: rgba(15,11,30,0.85); }
+    nav.scrolled { box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
+    nav a { text-decoration: none; color: var(--text); font-weight: 500; position: relative; padding: 6px 4px; }
+    .theme-icon { cursor: pointer; font-size: 1.2rem; transition: transform 0.3s, color 0.3s; color: var(--p1); }
+    body.dark .theme-icon { color: var(--p3); }
+    .theme-icon:hover { transform: scale(1.2) rotate(15deg); }
+    nav a::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: var(--p1); transition: width 0.3s; }
+    nav a:hover::after { width: 100%; }
+
+    section { padding: 100px 10%; }
+    h2 { font-size: 2.2rem; margin-bottom: 25px; color: var(--p1); }
+
+    #about p { max-width: 850px; line-height: 1.8; }
+
+    .skills-grid { display: grid; gap: 25px; max-width: 600px; }
+    .skill, .education-item {
+      background: linear-gradient(135deg, var(--p3), var(--p2));
+      color: #fff;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      opacity: 0; transform: translateY(30px);
+      transition: transform 0.6s ease, opacity 0.6s ease, background 0.5s;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .skill.show, .education-item.show { opacity: 1; transform: translateY(0); }
+    .education-item strong { color: var(--p1); font-weight: 700; }
+    .education-item:hover { background: linear-gradient(135deg, var(--p1), var(--p2)); transform: scale(1.05); }
+
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+    .card { background: var(--card); color: var(--text); padding: 28px; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.35); transition: transform 0.4s, box-shadow 0.4s; opacity: 0; transform: translateY(40px); }
+    .card.show { opacity: 1; transform: translateY(0); }
+    .card:hover { transform: translateY(-10px); box-shadow: 0 25px 55px rgba(109,40,217,0.3); }
+
+    #contact { background: linear-gradient(135deg, var(--p1), var(--p2)); color: #fff; border-radius: 40px 40px 0 0; }
+    #contact h2 { color: #fff; background: linear-gradient(90deg, #ede9fe, #ddd6fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; letter-spacing: 1px; }
+
+    footer { transition: background 0.3s, color 0.3s; text-align: center; padding: 18px; background: #1e1b4b; color: #c7d2fe; font-size: 0.9rem; }
+
+    @media(max-width:768px){ header h1 { font-size: 2.4rem; } section { padding: 80px 8%; } }
+  </style>
+</head>
+<body>
+
+<div class="cursor"></div>
+
+<header>
+  <h1 id="name">
+    <span>S</span><span>h</span><span>r</span><span>a</span><span>d</span><span>d</span><span>h</span><span>a</span> 
+    <span>A</span><span>s</span><span>h</span><span>o</span><span>k</span> 
+    <span>K</span><span>u</span><span>t</span><span>w</span><span>a</span><span>l</span>
+  </h1>
+  <p>Computer Engineering Student | Aspiring Web Developer</p>
+</header>
+
+<nav id="nav">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+  <span class="theme-icon" onclick="toggleTheme()" title="Toggle theme">🌙</span>
+</nav>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>I am a passionate <strong>Computer Engineering student</strong> currently in my <strong>3rd year</strong>, with a keen interest in web development and software fundamentals. I have basic hands-on knowledge of <strong>HTML, CSS, and Bootstrap</strong>, and I am continuously improving my skills by building small projects and practicing modern UI designs.</p>
+  <p style="margin-top:15px;">At present, I am focusing on learning <strong>database concepts</strong> and understanding how real-world applications manage data efficiently. I am eager to gain practical exposure through <strong>internships and entry-level opportunities</strong> where I can apply my knowledge, learn from experienced professionals, and grow as a developer.</p>
+
+  <h2 style="margin-top:40px;">Education</h2>
+  <div class="skills-grid">
+    <div class="education-item"><strong>School:</strong> Shri Shahaji High-School, Supe</div>
+    <div class="education-item"><strong>Junior College:</strong> Shri Shahaji Junior College, Supe</div>
+    <div class="education-item"><strong>Degree:</strong> B.E. in Computer Engineering (Pursuing, 3rd Year)</div>
+    <div class="education-item"><strong>College:</strong> Sharadchandra Pawar College of Engineering and Technology, Someshwarnagar</div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div class="skill">HTML <span>(Beginner)</span></div>
+    <div class="skill">CSS <span>(Beginner)</span></div>
+    <div class="skill">Bootstrap <span>(Basic)</span></div>
+    <div class="skill">Database Concepts <span>(Learning)</span></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card">
+      <h3>Expense Tracker</h3>
+      <p>Simple expense tracker using HTML, CSS and JavaScript.</p>
+    </div>
+    <div class="card">
+      <h3>Café Website</h3>
+      <p>Responsive café website designed with HTML, CSS and Bootstrap.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p style="font-size:1.1rem; line-height:1.8; max-width:600px;">
+    📧 <strong>Email:</strong> <a href="mailto:shraddhakutwal868@gmail.com">shraddhakutwal868@gmail.com</a> <br>
+    🔗 <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/shraddha-kutwal/" target="_blank">linkedin.com/in/shraddha-kutwal</a> <br>
+    💻 <strong>GitHub:</strong> <a href="https://github.com/ShraddhaKutwal" target="_blank">github.com/ShraddhaKutwal</a>
+  </p>
+
+  <a href="resume.pdf" download class="resume-btn">⬇ Download Resume</a>
+</section>
+
+<footer>© 2026 Shraddha Kutwal | All Rights Reserved</footer>
+
+<script>
+const cursor = document.querySelector('.cursor');
+document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
+const reveal = document.querySelectorAll('.card, .skill, .education-item');
+const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); }); }, { threshold: 0.2 });
+reveal.forEach(el => obs.observe(el));
+function toggleTheme() { document.body.classList.toggle('dark'); const icon = document.querySelector('.theme-icon'); icon.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'; }
+</script>
+
+</body>
+</html>
